@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- 🔥 CLAVE PARA CELULAR -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ten una cita conmigo</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        text-align:center;
+        font-family: Arial;
+        background:#0024b5;
+        overflow:hidden;
+    }
+
+    h1{
+        font-size:8vw; /* 🔥 adaptable */
+        color:white;
+    }
+
+    img{
+        width:80vw; /* 🔥 adaptable */
+        max-width:400px;
+        margin:20px;
+    }
+
+    .buttons{
+        margin-top:10px;
+        position:relative;
+    }
+
+    button{
+        padding:12px 25px;
+        font-size:5vw;
+        max-font-size:18px;
+        margin:10px;
+        cursor:pointer;
+        border:none;
+        border-radius:10px;
+    }
+
+    #yes{
+        background:#4CAF50;
+        color:white;
+    }
+
+    #no{
+        background:#f44336;
+        color:white;
+        position:absolute;
+    }
+
+    #message{
+        display:none;
+        font-size:6vw;
+        margin-top:20px;
+        color:white;
+        font-family: 'Pacifico', cursive;
+        font-weight: bold;
+    }
+
+    /* animación inicial */
+    #title, #gif, #buttons{
+        opacity:0;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Ten una cita conmigo</h1>
+
+<img id="gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeTduamZvcmh0bmdrZHY5YTVub2swZ244bXBtbXNmemNlcnUzbmlmOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/I1nwVpCaB4k36/giphy.gif">
+
+<div class="buttons" id="buttons">
+    <button id="yes">Sí</button>
+    <button id="no">No</button>
+</div>
+
+<div id="message">Sabía que me dirías que sí </div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const gif = document.getElementById("gif");
+
+
+// 🔥 ANIMACIÓN INICIAL
+window.addEventListener("load", () => {
+
+    let tl = gsap.timeline();
+
+    tl.fromTo("#title", 
+        {y: -100, opacity: 0}, 
+        {y: 0, opacity: 1, duration: 1}
+    )
+
+    .fromTo("#gif", 
+        {scale: 0, opacity: 0}, 
+        {scale: 1, opacity: 1, duration: 1, ease: "back.out(1.7)"}
+    )
+
+    .fromTo("#buttons", 
+        {y: 50, opacity: 0}, 
+        {y: 0, opacity: 1, duration: 0.8}
+    );
+
+    // latido
+    gsap.to("#title", {
+        scale: 1.05,
+        repeat: -1,
+        yoyo: true,
+        duration: 0.5
+    });
+});
+
+
+// 😈 BOTÓN NO SE ESCAPA
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    gsap.to(noBtn, {
+        x: x,
+        y: y,
+        duration: 2
+    });
+});
+
+
+// 💕 BOTÓN SÍ
+yesBtn.addEventListener("click", () => {
+
+    // ocultar botones
+    gsap.to(".buttons", {
+        opacity:0,
+        duration:0.35,
+        onComplete: () => {
+            document.querySelector(".buttons").style.display="none";
+        }
+    });
+
+    // 🔥 cambio de GIF con fade
+    gsap.to(gif, {
+        opacity:0,
+        duration:0.3,
+        onComplete: () => {
+            gif.src = "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif";
+
+            gsap.to(gif, {
+                opacity:1,
+                duration:0.5
+            });
+        }
+    });
+
+    // mensaje
+    message.style.display="block";
+
+    gsap.from(message, {
+        opacity:0,
+        y:50,
+        duration:1
+    });
+});
+
+</script>
+
+</body>
+</html>
